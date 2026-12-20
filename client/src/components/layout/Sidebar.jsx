@@ -1,10 +1,13 @@
 
+import { NavLink } from "react-router-dom";
+
 const navigationItems = [
-  "Dashboard",
-  "Applications",
-  "Calendar",
-  "Analytics",
-  "Settings",
+  { name: "Dashboard", path: "/" },
+  { name: "Applications", path: "/applications" },
+  { name: "Calendar", path: "/calendar" },
+  { name: "Analytics", path: "/analytics" },
+  { name: "Settings", path: "/settings" },
+  {name: "Profile", path: "/profile"}
 ];
 
 function Sidebar() {
@@ -14,13 +17,13 @@ function Sidebar() {
 
       <nav className="sidebar-menu">
         {navigationItems.map((item) => (
-          <a
-            href="#"
-            key={item}
-            className={item === "Dashboard" ? "active" : ""}
+          <NavLink
+            key={item.path}
+            to={item.path}
+            end={item.path === "/"}
           >
-            {item}
-          </a>
+            {item.name}
+          </NavLink>
         ))}
       </nav>
     </aside>

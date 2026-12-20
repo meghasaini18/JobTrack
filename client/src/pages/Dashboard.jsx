@@ -2,12 +2,14 @@
 import StatCard from "../components/dashboard/StatCard";
 import RecentApplications from "../components/dashboard/RecentApplications";
 
+
 const statistics = [
-  { id: 1, title: "Total Applications", value: 24, type: "applications" },
-  { id: 2, title: "Interviews", value: 5, type: "interviews" },
-  { id: 3, title: "Offers", value: 2, type: "offers" },
+  { id: 1, title: "Total Applications", value: 24, type: "total" },
+  { id: 2, title: "Interviews", value: 5, type: "interview" },
+  { id: 3, title: "Offers", value: 2, type: "offer" },
   { id: 4, title: "Rejected", value: 7, type: "rejected" },
 ];
+
 
 function Dashboard() {
   return (

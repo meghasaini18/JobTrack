@@ -1,13 +1,14 @@
 
+import { Outlet } from "react-router-dom";
 import Sidebar from "./Sidebar";
 
-function DashboardLayout({ children }) {
+function DashboardLayout() {
   return (
     <div className="dashboard-container">
       <Sidebar />
 
       <main className="main-content">
-        {children}
+        <Outlet />
       </main>
     </div>
   );
