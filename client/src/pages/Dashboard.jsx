@@ -1,17 +1,17 @@
-
+import { useOutletContext } from "react-router-dom";
 import StatCard from "../components/dashboard/StatCard";
 import RecentApplications from "../components/dashboard/RecentApplications";
 
+function Dashboard() {
+  const {applications} = useOutletContext();
 
-const statistics = [
-  { id: 1, title: "Total Applications", value: 24, type: "total" },
-  { id: 2, title: "Interviews", value: 5, type: "interview" },
-  { id: 3, title: "Offers", value: 2, type: "offer" },
-  { id: 4, title: "Rejected", value: 7, type: "rejected" },
+  const statistics = [
+  { id: 1, title: "Total Applications", value: applications.length, type: "total" },
+  { id: 2, title: "Interviews", value: applications.filter((app) => app.status === "Interview").length, type: "interview" },
+  { id: 3, title: "Offers", value: applications.filter((app) => app.status === "Offer").length, type: "offer" },
+  { id: 4, title: "Rejected", value: applications.filter((app) => app.status === "Rejected").length, type: "rejected" },
 ];
 
-
-function Dashboard() {
   return (
     <>
       <header className="dashboard-header">
@@ -32,7 +32,7 @@ function Dashboard() {
         ))}
       </section>
 
-      <RecentApplications />
+      <RecentApplications application={applications} />
     </>
   );
 }

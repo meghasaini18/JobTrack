@@ -2,13 +2,13 @@
 import { Outlet } from "react-router-dom";
 import Sidebar from "./Sidebar";
 
-function DashboardLayout() {
+function DashboardLayout({applications, setApplications}) {
   return (
     <div className="dashboard-container">
       <Sidebar />
 
       <main className="main-content">
-        <Outlet />
+        <Outlet context={{applications, setApplications}} />
       </main>
     </div>
   );

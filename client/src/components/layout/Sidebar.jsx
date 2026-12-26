@@ -7,7 +7,6 @@ const navigationItems = [
   { name: "Calendar", path: "/calendar" },
   { name: "Analytics", path: "/analytics" },
   { name: "Settings", path: "/settings" },
-  {name: "Profile", path: "/profile"}
 ];
 
 function Sidebar() {

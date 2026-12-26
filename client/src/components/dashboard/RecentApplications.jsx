@@ -1,36 +1,15 @@
+function RecentApplications({applications = []}) {
+  const recentApplications = [...applications].slice(-5).reverse();
 
-const applications = [
-  {
-    id: 1,
-    company: "Google",
-    role: "React Developer",
-    date: "12 Dec 2026",
-    status: "Interview",
-  },
-  {
-    id: 2,
-    company: "Microsoft",
-    role: "Frontend Developer",
-    date: "10 Dec 2026",
-    status: "Applied",
-  },
-  {
-    id: 3,
-    company: "Amazon",
-    role: "MERN Developer",
-    date: "08 Dec 2026",
-    status: "Rejected",
-  },
-];
-
-function RecentApplications() {
   return (
     <section className="applications-section">
       <div className="section-header">
         <h2>Recent Applications</h2>
-        <a href="#">View All</a>
       </div>
 
+      {recentApplications.length === 0 ? (
+        <p>No applications available.</p>
+      ) : (
       <div className="table-wrapper">
         <table>
           <thead>
@@ -43,7 +22,7 @@ function RecentApplications() {
           </thead>
 
           <tbody>
-            {applications.map((application) => (
+            {recentApplications.map((application) => (
               <tr key={application.id}>
                 <td>{application.company}</td>
                 <td>{application.role}</td>
@@ -60,6 +39,7 @@ function RecentApplications() {
           </tbody>
         </table>
       </div>
+      )}
     </section>
   );
 }
